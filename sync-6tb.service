@@ -1,0 +1,14 @@
+[Unit]
+Description=Synchronise 6TB video-assignment backup
+RequiresMountsFor=/mnt/6TB-OCT2018
+RequiresMountsFor=/mnt/6TB-OCT2018-BU
+AssertPathIsMountPoint=/mnt/6TB-OCT2018
+AssertPathIsMountPoint=/mnt/6TB-OCT2018-BU
+AssertPathIsReadWrite=/mnt/6TB-OCT2018
+AssertPathIsReadWrite=/mnt/6TB-OCT2018-BU
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/sync-6tb.sh
+StandardOutput=journal
+StandardError=journal
