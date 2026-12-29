@@ -1,0 +1,11 @@
+# /etc/systemd/system/sync-6tb.timer
+[Unit]
+Description=Run 6TB video-assignment backup nightly
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+Persistent=true
+Unit=sync-6tb.service
+
+[Install]
+WantedBy=timers.target
